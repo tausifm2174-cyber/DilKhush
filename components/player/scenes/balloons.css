@@ -1,0 +1,9 @@
+.bouquet{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 24px;width:286px;margin:8px 0 12px}
+.bouquet button{position:relative;width:72px;height:88px;border-radius:54% 54% 50% 50% / 46% 46% 65% 65%;background:radial-gradient(ellipse 10% 15% at 26% 25%,#fff9,transparent),radial-gradient(circle at 32% 30%,#ffffff60,transparent 52%,#46072b50),currentColor;box-shadow:inset 0 -5px 10px #450e2626}
+.bouquet button:before{content:"";position:absolute;left:31px;bottom:-7px;border-bottom:10px solid currentColor;border-inline:5px solid transparent}
+.bouquet button:after{content:"";position:absolute;top:106%;height:23px;width:10px;border-left:1px solid #ffffff88;border-radius:50%}
+.bouquet span{position:absolute;inset:0;border-radius:50%;border:6px dotted currentColor;animation:burst .2s forwards}
+@keyframes burst{to{transform:scale(1.45)}}
+.notes{width:100%;display:grid;gap:8px;text-align:left;font-size:14px}
+.notes li{padding:12px 14px;background:#fff6eb;color:var(--color-plum);border-radius:12px;border-left:6px solid;animation:appear .3s ease-out both .12s}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}}

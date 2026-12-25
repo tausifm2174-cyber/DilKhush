@@ -1,3 +1,4 @@
+import Loading from "@/app/loading";
 import {Suspense} from "react";
 import Link from "next/link";
 import {Player} from "@/components/player/Player";
@@ -6,7 +7,7 @@ import {Checkout} from "@/components/Checkout";
 
 export const metadata={robots:{index:false,follow:false},title:"Your private preview"};
 export default function Preview({params}:PageProps<"/preview/[id]">){
- return <Suspense fallback={<p>Preparing your preview…</p>}><Content params={params}/></Suspense>
+ return <Suspense fallback={<Loading/>}><Content params={params}/></Suspense>
 }
 async function Content({params}:{params:Promise<{id:string}>}){
  const {id}=await params;
@@ -22,4 +23,5 @@ async function Content({params}:{params:Promise<{id:string}>}){
  <Link href={"/create/birthday?edit="+id} className="inline-block p-4 underline">{row.paid?"Edit photos":"Edit"}</Link>
  </section></main>
 }
+
 

@@ -24,3 +24,6 @@ body {
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 button:not(:disabled){cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+a{min-height:48px;min-width:48px}
+a:not(.block):not(.inline-block){display:inline-flex;align-items:center;justify-content:center}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;background:#ffc6c5;color:#42122d;border-radius:32px;font-weight:700;box-shadow:0 6px 25px #13021230}

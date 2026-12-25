@@ -9,7 +9,6 @@
 .scene>*{flex-shrink:0;max-width:100%}
 .scene h1{font:600 clamp(30px,9vw,40px)/1.12 var(--font-serif);letter-spacing:-.025em}
 .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#ffd097;font-weight:700}
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;background:#ffc6c5;color:#42122d;border-radius:32px;font-weight:700;box-shadow:0 6px 25px #13021230}
 .dessert{position:relative;width:230px;height:148px;margin:110px auto 32px;}.dessert.loaded{background:var(--asset) center bottom/contain no-repeat}
 .chocolate{--base:#864233;--asset:url(/images/cake-chocolate.png)}
 .vanilla{--base:#f6c17d;--asset:url(/images/cake-vanilla.png)}

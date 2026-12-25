@@ -28,6 +28,10 @@ const STEPS = [
   },
 ] as const;
 
+export const metadata={
+ openGraph:{title:BRAND_NAME,description:TAGLINE,type:"website"},
+ twitter:{card:"summary",title:BRAND_NAME,description:TAGLINE}
+};
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-blush text-plum">
@@ -42,7 +46,7 @@ export default function HomePage() {
           </Link>
           <Link
             href="/create/birthday"
-            className="rounded-full bg-rose px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rose-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose"
+            className="rounded-full bg-rose-dark px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rose-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose"
           >
             Create a Surprise
           </Link>
@@ -67,7 +71,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
               <Link
                 href="/create/birthday"
-                className="w-full rounded-full bg-rose px-7 py-3.5 text-center text-base font-semibold text-white shadow-sm transition-colors hover:bg-rose-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose sm:w-auto"
+                className="w-full rounded-full bg-rose-dark px-7 py-3.5 text-center text-base font-semibold text-white shadow-sm transition-colors hover:bg-rose-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose sm:w-auto"
               >
                 Create a Surprise
               </Link>
@@ -152,3 +156,4 @@ export default function HomePage() {
     </div>
   );
 }
+

@@ -1,3 +1,4 @@
+import Loading from "@/app/loading";
 import {Suspense} from "react";
 import {notFound} from "next/navigation";
 import {Player} from "@/components/player/Player";
@@ -6,7 +7,7 @@ import {SUPPORT_EMAIL} from "@/lib/brand";
 
 export const metadata={title:"Someone made you a surprise",robots:{index:false,follow:false},referrer:"no-referrer" as const};
 export default function Share({params}:PageProps<"/s/[id]">){
- return <Suspense fallback={<p>Opening your surprise…</p>}><Content params={params}/></Suspense>
+ return <Suspense fallback={<Loading/>}><Content params={params}/></Suspense>
 }
 async function Content({params}:{params:Promise<{id:string}>}){
  const {id}=await params;
@@ -20,4 +21,5 @@ async function Content({params}:{params:Promise<{id:string}>}){
  return <main><Player data={data}/>
  <a className="block p-5 text-center text-sm underline" href={"mailto:"+SUPPORT_EMAIL+"?subject=Report%20"+id}>Report this page</a></main>
 }
+
 

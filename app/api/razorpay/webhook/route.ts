@@ -18,7 +18,16 @@ const eventSchema=z.object({
 export async function POST(request:Request){
  return handle(async()=>{
    if(Number(request.headers.get("content-length"))>262144)fail("Too large",413);
-   const raw=await request.text();
+   if(!request.body)fail();
+   let size=0;
+   const limited=request.body.pipeThrough(new TransformStream<Uint8Array,Uint8Array>({
+     transform(chunk,controller){
+       size+=chunk.byteLength;
+       if(size>262144)fail("Too large",413);
+       controller.enqueue(chunk);
+     }
+   }));
+   const raw=await new Request(request.url,{method:"POST",body:limited,duplex:"half"} as RequestInit).text();
    if(!verified(raw,request.headers.get("x-razorpay-signature"),process.env.RAZORPAY_WEBHOOK_SECRET))fail();
    const body=JSON.parse(raw);
    const {event}=z.object({event:z.string()}).parse(body);
@@ -38,3 +47,4 @@ export async function POST(request:Request){
    return ok();
  });
 }
+

@@ -22,9 +22,10 @@ export function Player({data,startAt=0}:{data:SurpriseData;startAt?:number}){
  <div className="steps" role="img" aria-label={`Scene ${index+1} of ${scenes.length}`}>
  {scenes.map((s,i)=><i key={s.id} aria-current={i===index?"step":undefined}/>)}</div>
  <AnimatePresence mode="wait">
- <motion.section className={"scene "+id} key={round+id} initial={reduced?false:{opacity:0,y:12}}
+ <motion.section tabIndex={-1} aria-label={id} onAnimationComplete={()=>{if(document.activeElement===document.body)document.querySelector<HTMLElement>(".scene")?.focus({preventScroll:true})}} className={"scene "+id} key={round+id} initial={reduced?false:{opacity:0,y:12}}
  animate={{opacity:1,y:0}} exit={{opacity:0,y:reduced?0:-12}} transition={{duration:reduced?0:.32}}>
  <Component data={data} onNext={next}/>
  </motion.section></AnimatePresence>
  </AudioProvider></PhoneFrame>
 }
+

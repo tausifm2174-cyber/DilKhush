@@ -62,7 +62,7 @@ export function Wizard({edit}:{edit?:Edit}){
        const i=edit?.data.photos.findIndex(old=>old.path===p.path)??-1;
        return i<0||!edit?p:{...p,path:edit.paths[i]};
      });
-     const id=await saveSurprise({...valid.data,photos},edit?.id,edit?.paid);
+     const id=await saveSurprise({...valid.data,photos},edit?.id,edit?.paid,edit?.paths.length);
      router.push("/preview/"+id);
    }catch(e){setError(e instanceof Error?e.message:"Please try again.");setBusy(false)}
  }
@@ -79,6 +79,7 @@ export function Wizard({edit}:{edit?:Edit}){
  <button className="next" disabled={busy} onClick={advance}>{edit?.paid?"Save photos":index===5?"Preview my surprise":index===4&&!data.photos.length?"Do this later":"Next"}</button></nav>
  </main>
 }
+
 
 
 

@@ -13,7 +13,7 @@ export function BalloonsScene({data:{balloons},onNext}:SceneProps){
  return <>
  <h1>Pop the balloons</h1>
  <p aria-live="polite">{popped.length} of {balloons.length} popped</p>
- <div className="bouquet">
+ <div className="bouquet" style={done?{position:"absolute",pointerEvents:"none"}:undefined}>
  {balloons.map((_,i)=>{
    const gone=popped.includes(i);
    return <motion.button key={i} aria-label={"Pop balloon "+(i+1)} disabled={gone}
@@ -31,3 +31,4 @@ export function BalloonsScene({data:{balloons},onNext}:SceneProps){
  {done&&<button className="pill" onClick={onNext}>Keep going</button>}
  </>
 }
+

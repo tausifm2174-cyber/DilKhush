@@ -1,4 +1,4 @@
-import {useEffect} from "react";
+import {useState,useEffect} from "react";
 import {useReducedMotion} from "framer-motion";
 import confetti from "canvas-confetti";
 import Link from "next/link";
@@ -11,6 +11,13 @@ function ordinal(age:number){
  return age+(last>=11&&last<=13?"th":(["th","st","nd","rd"][age%10]??"th"));
 }
 export function FinaleScene({data,onNext}:SceneProps){
+ const [bear,setBear]=useState("/images/bear.png");
+ useEffect(()=>{
+   const image=new Image();
+   image.onerror=()=>setBear("/images/samples/hug.svg");
+   image.src="/images/bear.png";
+   return ()=>{image.onerror=null};
+ },[]);
  const reduced=useReducedMotion();
  useEffect(()=>{
    if(reduced)return;
@@ -24,10 +31,11 @@ export function FinaleScene({data,onNext}:SceneProps){
  return <>
  <p className="eyebrow">✦ {data.age?ordinal(data.age)+" birthday":"A day for you"} ✦</p>
  <h1>Happy Birthday, {data.recipientName}!</h1>
- <div className="bear" role="img" aria-label="A bear holding a heart"/>
+ <div className="bear" style={{backgroundImage:"url("+bear+")"}} role="img" aria-label="A bear holding a heart"/>
  <p>With love from {data.senderName}</p>
  <button className="pill" onClick={onNext}>Watch again</button>
  <Link className="p-3 underline" href="/">Create your own</Link>
  <Link className="p-4 text-xs" href="/">Made with {BRAND_NAME}</Link>
  </>
 }
+

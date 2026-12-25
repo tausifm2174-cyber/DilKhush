@@ -11,6 +11,8 @@ export async function POST(req:Request,ctx:Context){
    if(!row)fail("Preview unavailable.",403);
    if(row.paid)fail("Already unlocked.",409);
    const amount=price();
+   const display=process.env.NEXT_PUBLIC_PRICE_DISPLAY?.trim()??"";
+   if(!/^₹\s*\d+(\.\d{1,2})?$/.test(display)||Math.round(Number(display.slice(1))*100)!==amount)fail("Checkout price unavailable.",503);
    const api=gateway();
    const order=row.razorpay_order_id?await api.orders.fetch(row.razorpay_order_id):
      await api.orders.create({amount,currency:"INR",receipt:id,notes:{surprise_id:id}});
@@ -23,3 +25,4 @@ export async function POST(req:Request,ctx:Context){
    return Response.json({order_id:order.id,amount,key:process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID});
  });
 }
+

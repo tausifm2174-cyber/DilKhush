@@ -1,5 +1,6 @@
 .finale{background:radial-gradient(ellipse at center,#622d55,#1b0c25 78%);gap:14px}
 .finale h1{animation:sparkle 2s ease-in-out infinite alternate}
-.bear{width:175px;height:176px;background:url(/images/bear.png) center/contain no-repeat,url(/images/samples/hug.svg) center/contain no-repeat;animation:float-bear 2.3s ease-in-out infinite alternate}
+.bear{width:175px;height:176px;background:center/contain no-repeat;animation:float-bear 2.3s ease-in-out infinite alternate}
 @keyframes sparkle{to{text-shadow:0 0 18px #ffb27099;color:#ffdfa8}}
 @keyframes float-bear{to{transform:translateY(-7px)}}
+

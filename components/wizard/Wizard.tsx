@@ -21,11 +21,12 @@ const steps=[
  ["Write from the heart",Letter,schema.pick({letter:true}),"Keep your letter under 1,201 characters."],
 ] as const;
 const key="birthday-draft-v1";
-export function Wizard(){
+type Edit={id:string;paid:boolean;data:SurpriseData;paths:string[]};
+export function Wizard({edit}:{edit?:Edit}){
  const router=useRouter();
- const [data,setData]=useState(initial);
- const [index,setIndex]=useState(0);
- const [ready,setReady]=useState(false);
+ const [data,setData]=useState(edit?.data??initial);
+ const [index,setIndex]=useState(edit?.paid?4:0);
+ const [ready,setReady]=useState(!!edit);
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState("");
  const [warning,setWarning]=useState("");
@@ -40,10 +41,11 @@ export function Wizard(){
      }catch{setWarning("This browser couldn’t restore your draft.")}
      setReady(true);
    }
-   restore();
- },[]);
+   if(!edit)restore();
+ },[edit]);
  function save(next:SurpriseData,i:number){
    setError("");setData(next);setIndex(i);
+   if(edit)return;
    try{localStorage.setItem(key,JSON.stringify({data:next,index:i}));setWarning("")}
    catch{setWarning("Your draft won’t survive a reload. Keep this tab open.")}
    if(i!==index)window.scrollTo(0,0);
@@ -51,12 +53,16 @@ export function Wizard(){
  const [title,Step,check,message]=steps[index];
  async function advance(){
    if(!check.safeParse(data).success)return setError(message);
-   if(index<5)return save(data,index+1);
+   if(index<5&&!edit?.paid)return save(data,index+1);
    const valid=schema.safeParse(data);
    if(!valid.success)return setError("Please check the earlier steps.");
    setBusy(true);
    try{
-     const id=await saveSurprise(valid.data);
+     const photos=valid.data.photos.map(p=>{
+       const i=edit?.data.photos.findIndex(old=>old.path===p.path)??-1;
+       return i<0||!edit?p:{...p,path:edit.paths[i]};
+     });
+     const id=await saveSurprise({...valid.data,photos},edit?.id,edit?.paid);
      router.push("/preview/"+id);
    }catch(e){setError(e instanceof Error?e.message:"Please try again.");setBusy(false)}
  }
@@ -69,9 +75,10 @@ export function Wizard(){
  {warning&&<p role="status">{warning}</p>}
  <Step data={data} update={change=>save({...data,...change},index)} busy={busy} setBusy={setBusy}/>
  {error&&<p role="alert">{error}</p>}
- <nav>{index>0&&<button disabled={busy} onClick={()=>save(data,index-1)}>Back</button>}
- <button className="next" disabled={busy} onClick={advance}>{index===5?"Preview my surprise":index===4&&!data.photos.length?"Do this later":"Next"}</button></nav>
+ <nav>{index>0&&!edit?.paid&&<button disabled={busy} onClick={()=>save(data,index-1)}>Back</button>}
+ <button className="next" disabled={busy} onClick={advance}>{edit?.paid?"Save photos":index===5?"Preview my surprise":index===4&&!data.photos.length?"Do this later":"Next"}</button></nav>
  </main>
 }
+
 
 

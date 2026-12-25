@@ -10,7 +10,7 @@ export const photoSchema = z.object({
 });
 
 export const surpriseSchema = z.object({
-  template: z.string().default("birthday-candles"),
+  template: z.literal("birthday-candles").default("birthday-candles"),
   audience: audienceSchema,
   relation: z.string().trim().min(1).max(40),
   recipientName: z.string().trim().min(1).max(30),
@@ -23,3 +23,4 @@ export const surpriseSchema = z.object({
 });
 
 export type SurpriseData = z.infer<typeof surpriseSchema>;
+

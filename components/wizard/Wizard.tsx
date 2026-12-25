@@ -1,5 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
+import {saveSurprise} from "./save";
+import {useRouter} from "next/navigation";
 import Link from "next/link";
 import {z} from "zod";
 import {BRAND_NAME} from "@/lib/brand";
@@ -20,6 +22,7 @@ const steps=[
 ] as const;
 const key="birthday-draft-v1";
 export function Wizard(){
+ const router=useRouter();
  const [data,setData]=useState(initial);
  const [index,setIndex]=useState(0);
  const [ready,setReady]=useState(false);
@@ -46,10 +49,16 @@ export function Wizard(){
    if(i!==index)window.scrollTo(0,0);
  }
  const [title,Step,check,message]=steps[index];
- function advance(){
+ async function advance(){
    if(!check.safeParse(data).success)return setError(message);
    if(index<5)return save(data,index+1);
-   setError("Preview saving is being connected.");
+   const valid=schema.safeParse(data);
+   if(!valid.success)return setError("Please check the earlier steps.");
+   setBusy(true);
+   try{
+     const id=await saveSurprise(valid.data);
+     router.push("/preview/"+id);
+   }catch(e){setError(e instanceof Error?e.message:"Please try again.");setBusy(false)}
  }
  if(!ready)return <p className="p-8">Opening your draft…</p>;
  return <main className="wizard">
@@ -64,3 +73,5 @@ export function Wizard(){
  <button className="next" disabled={busy} onClick={advance}>{index===5?"Preview my surprise":index===4&&!data.photos.length?"Do this later":"Next"}</button></nav>
  </main>
 }
+
+

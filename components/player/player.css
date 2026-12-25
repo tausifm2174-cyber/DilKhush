@@ -1,0 +1,26 @@
+.stage{position:relative;height:100dvh;background:#281126;color:#fff4e5;text-align:center;overflow:hidden}
+@media(min-width:500px){.stage{height:100%}}
+.steps,.sound{position:absolute;z-index:2;top:12px;height:48px;display:flex;align-items:center;justify-content:center}
+.sound{right:12px;width:48px;border-radius:100%;background:#ffffff15}
+.steps{left:50%;transform:translateX(-50%);gap:7px}
+.steps i{width:7px;height:7px;background:#ffffff70;border-radius:8px}
+.steps [aria-current]{width:22px;background:#ffd097}
+.scene{height:100%;display:flex;flex-direction:column;gap:20px;overflow:auto;padding:70px 20px 26px;align-items:center;justify-content:safe center;overflow-wrap:anywhere;background:radial-gradient(ellipse at 50% 52%,#813e45,#39162d 56%,#1c0a20)}
+.scene>*{flex-shrink:0;max-width:100%}
+.scene h1{font:600 clamp(30px,9vw,40px)/1.12 var(--font-serif);letter-spacing:-.025em}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#ffd097;font-weight:700}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;background:#ffc6c5;color:#42122d;border-radius:32px;font-weight:700;box-shadow:0 6px 25px #13021230}
+.dessert{position:relative;width:230px;height:148px;margin:110px auto 32px;}.dessert.loaded{background:var(--asset) center bottom/contain no-repeat}
+.chocolate{--base:#864233;--asset:url(/images/cake-chocolate.png)}
+.vanilla{--base:#f6c17d;--asset:url(/images/cake-vanilla.png)}
+.strawberry{--base:#ef7995;--asset:url(/images/cake-strawberry.png)}
+.dessert:not(.loaded):before{content:"";position:absolute;bottom:-5px;inset-inline:-14px;height:44px;background:#ffca99;border-radius:100%;box-shadow:0 6px #b67659,0 18px 24px #19051977}
+.icing{position:absolute;inset:0 10px 10px;background:linear-gradient(transparent 53%,#fff3d6 53% 63%,transparent 63%),linear-gradient(90deg,#fff3,#fff0 40%,#35091e40),var(--base);border-radius:50% / 22%;box-shadow:inset 0 -10px #470f2730}
+.icing:before{content:"";position:absolute;inset:0 0 56%;border-radius:100%;background:radial-gradient(ellipse,#ffe1c4 56%,#fff7df 58%);box-shadow:0 9px #fff2d7}
+.icing:after{content:"♥　♥　♥　♥　♥";position:absolute;bottom:12px;left:0;right:0;color:#fff4df;font-size:13px}
+.candles{position:absolute;top:-42px;left:0;right:0;display:flex;gap:34px;justify-content:center}
+.candles i{width:13px;height:76px;border-radius:4px;background:repeating-linear-gradient(125deg,#fff2c8 0 8px,#e65074 8px 16px);box-shadow:0 3px 5px #34131a44}
+.candles i:nth-child(2){transform:translateY(-10px)}
+.candles b{display:block;margin:-33px -2px;width:17px;height:30px;border-radius:90% 10% 80% 60%;background:radial-gradient(ellipse at bottom,#fffbe0 28%,#ffcc56 52%,#ff8033);box-shadow:0 0 20px #ffad44,0 0 50px #ffc54b;transform:rotate(-18deg);animation:flicker .42s infinite alternate}
+@keyframes flicker{to{transform:rotate(-26deg) scale(.88,1.08)}}
+

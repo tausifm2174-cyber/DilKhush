@@ -21,3 +21,6 @@ body {
   color: var(--color-plum);
   font-family: var(--font-sans);
 }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+button:not(:disabled){cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}

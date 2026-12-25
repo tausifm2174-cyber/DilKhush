@@ -16,14 +16,15 @@ export const sampleSurprise: SurpriseData = {
   ],
   photos: [
     {
-      path: "/sample/coffee-date.jpg",
+      path: "/images/samples/coffee.svg",
       caption: "Our first rainy-day filter coffee",
     },
     {
-      path: "/sample/hill-trip.jpg",
+      path: "/images/samples/hills.svg",
       caption: "Golden hour at the viewpoint",
     },
   ],
   letter:
     "Happy 26th birthday, Ananya! I wanted to make something small and special that you could open right on your phone. Thank you for filling this past year with so much warmth, terrible puns, and unforgettable late-night drives. Here is to many more birthdays together.",
 };
+

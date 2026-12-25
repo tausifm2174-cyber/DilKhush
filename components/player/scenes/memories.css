@@ -1,0 +1,16 @@
+.album{width:100%;display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.album figure{flex:0 0 100%;min-width:0;scroll-snap-align:center;padding:18px}
+.album figure div{padding:12px;background:white;color:#472538;transform:rotate(-3deg);box-shadow:0 12px 14px #20041d44;font:600 24px/1.1 var(--hand)}
+.album figure:nth-child(even) div{transform:rotate(3deg)}
+.album img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:12px}
+.envelope{width:100%;position:relative;height:clamp(320px,56dvh,420px);display:grid;place-items:center;perspective:700px}
+.envelope:before,.envelope:after{content:"";position:absolute;top:26%;width:100%;height:48%;border-radius:12px;background:linear-gradient(32deg,#f9c0b2 49%,transparent 50%),linear-gradient(-32deg,#ffdebc 49%,#e29588 50%)}
+.envelope:after{background:#ffddcb;clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top;transition:transform .65s}
+.open:after{transform:rotateX(175deg)}
+.seal{position:relative;z-index:1;border-radius:50%;background:#a51e43;color:#ffce97;border:5px double #ce4260;box-shadow:0 4px 8px #61112a66;width:62px;height:62px;font-size:26px}
+.paper{position:absolute;inset:0;z-index:1;padding:24px 20px;background:#fffae9;color:#482438;text-align:left;white-space:pre-wrap;overflow:auto;border-radius:6px;font:600 24px/1.4 var(--hand);animation:unfold .9s both}
+.paper span,.paper p{animation:ink .32s both}
+.paper p{text-align:right;margin-top:16px;animation-delay:3.2s}
+.shown,.shown *{animation:none!important}
+@keyframes ink{from{opacity:0}}
+@keyframes unfold{0%,55%{opacity:0;transform:translateY(20%) scale(.7)}to{opacity:1}}

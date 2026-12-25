@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Caveat, Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { BRAND_NAME, TAGLINE } from "@/lib/brand";
 import "./globals.css";
 
+const hand=Caveat({variable:"--hand",subsets:["latin"],weight:"600"});
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
@@ -25,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${hand.variable} ${fraunces.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="bg-blush text-plum font-sans min-h-full flex flex-col">
         {children}
@@ -33,3 +34,4 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
+

@@ -10,7 +10,7 @@ const limits={
 export async function limit(req:Request,route:keyof typeof limits){
  // Netlify supplies this header. Never use a client-supplied forwarding chain.
  const header=req.headers.get("x-nf-client-connection-ip")??"";
- const ip=process.env.NETLIFY==="true"&&isIP(header)?header:"shared";
+ const ip=process.env.TRUST_NETLIFY_IP==="true"&&isIP(header)?header:"shared";
  const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
  if(!key)throw Error("Storage unavailable");
  const hash=createHmac("sha256",key).update("request-window:"+ip).digest("hex");
@@ -25,3 +25,4 @@ export async function limit(req:Request,route:keyof typeof limits){
      {status:429,headers:{"Retry-After":String(wait),"Cache-Control":"no-store"}});
  }
 }
+

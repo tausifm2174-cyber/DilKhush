@@ -1,3 +1,4 @@
+import {limit} from "@/lib/rate-limit";
 import {nanoid} from "nanoid";
 import {z} from "zod";
 import {handle,bytes,fail,type Context} from "@/lib/api";
@@ -11,6 +12,7 @@ function fileType(file:Buffer){
 }
 export async function POST(req:Request,ctx:Context){
  return handle(async()=>{
+   await limit(req,"upload");
    const id=idSchema.parse((await ctx.params).id);
    const row=await owner(id);
    if(!row)fail("This preview isn’t available.",403);
@@ -32,3 +34,4 @@ export async function POST(req:Request,ctx:Context){
    return Response.json({path});
  });
 }
+

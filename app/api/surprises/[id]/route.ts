@@ -1,9 +1,11 @@
+import {limit} from "@/lib/rate-limit";
 import {handle,json,fail,type Context} from "@/lib/api";
 import {db,idSchema,owner,validPath} from "@/lib/supabase-server";
 import {surpriseSchema} from "@/lib/types";
 
 export async function PATCH(req:Request,ctx:Context){
  return handle(async()=>{
+   await limit(req,"edit");
    const id=idSchema.parse((await ctx.params).id);
    const row=await owner(id);
    if(!row)fail("This preview isn’t available.",403);
@@ -20,3 +22,4 @@ export async function PATCH(req:Request,ctx:Context){
    return Response.json({id});
  });
 }
+

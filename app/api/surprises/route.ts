@@ -1,3 +1,4 @@
+import {limit} from "@/lib/rate-limit";
 import {nanoid} from "nanoid";
 import {NextResponse} from "next/server";
 import {handle,json,fail} from "@/lib/api";
@@ -6,6 +7,7 @@ import {surpriseSchema} from "@/lib/types";
 
 export async function POST(req:Request){
  return handle(async()=>{
+   await limit(req,"create");
    const data=surpriseSchema.strict().parse(await json(req));
    if(data.photos.length)fail("Add photos after saving.");
    const id=nanoid(10),owner_token=nanoid(32);
@@ -16,3 +18,4 @@ export async function POST(req:Request){
    return response;
  });
 }
+

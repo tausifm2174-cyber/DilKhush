@@ -1,9 +1,11 @@
+import {limit} from "@/lib/rate-limit";
 import {z} from "zod";
 import {idSchema,owner} from "@/lib/supabase-server";
 import {handle,fail,json,type Context} from "@/lib/api";
 import {orderId,paymentId,verified} from "@/lib/payment";
 export async function POST(req:Request,ctx:Context){
  return handle(async()=>{
+   await limit(req,"verify");
    const id=idSchema.parse((await ctx.params).id);
    const row=await owner(id);
    if(!row?.razorpay_order_id)fail("Preview unavailable.",403);
@@ -13,3 +15,4 @@ export async function POST(req:Request,ctx:Context){
    return Response.json({verified:true});
  });
 }
+

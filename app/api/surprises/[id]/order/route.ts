@@ -1,3 +1,4 @@
+import {limit} from "@/lib/rate-limit";
 import {db,idSchema,owner} from "@/lib/supabase-server";
 import {gateway,price} from "@/lib/payment";
 import {handle,fail,json,type Context} from "@/lib/api";
@@ -5,6 +6,7 @@ import {z} from "zod";
 
 export async function POST(req:Request,ctx:Context){
  return handle(async()=>{
+   await limit(req,"order");
    const id=idSchema.parse((await ctx.params).id);
    z.object({}).strict().parse(await json(req));
    const row=await owner(id);
@@ -25,4 +27,5 @@ export async function POST(req:Request,ctx:Context){
    return Response.json({order_id:order.id,amount,key:process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID});
  });
 }
+
 
